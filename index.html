@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>自我介绍</title>
+    <style>
+        /* SECTION: tokens */
+        :root {
+            --paper: #ffffff;
+            --ink: #101010;
+            --ink-soft: #3a3a3a;
+            --muted: #7c7c7c;
+            --line: #e8e8e8;
+            --line-strong: #cfcfcf;
+            --accent: #2b4cff;
+            --accent-soft: #eef1ff;
+            --radius: 14px;
+            --pad: clamp(20px,5vw,72px);
+            --max: 1100px;
+            --ease: cubic-bezier(.22,.8,.28,1);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+            line-height: 1.7;
+            letter-spacing: .01em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: #fff
+        }
+
+        a {
+            color: inherit
+        }
+
+        button {
+            font: inherit;
+            color: inherit
+        }
+
+        /* SECTION: layout */
+        .wrap {
+            width: 100%;
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 var(--pad)
+        }
+
+        .rule {
+            height: 1px;
+            background: var(--line);
+            border: 0;
+            margin: 0
+        }
+
+        /* SECTION: nav */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(255,255,255,.86);
+            backdrop-filter: saturate(1.4) blur(10px);
+            -webkit-backdrop-filter: saturate(1.4) blur(10px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav__in {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 14px var(--pad);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .mark {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 14px;
+            letter-spacing: .14em;
+            text-transform: uppercase
+        }
+
+        .mark__dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--ink);
+            display: inline-block
+        }
+
+        .nav__links {
+            display: flex;
+            gap: clamp(12px,2.4vw,28px);
+            font-size: 13px;
+            color: var(--muted);
+            flex-wrap: wrap;
+            justify-content: flex-end
+        }
+
+            .nav__links a {
+                text-decoration: none;
+                position: relative;
+                padding: 4px 0;
+                min-height: 0
+            }
+
+                .nav__links a::after {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    bottom: 0;
+                    height: 1px;
+                    width: 0;
+                    background: var(--ink);
+                    transition: width .35s var(--ease);
+                }
+
+                .nav__links a:hover::after, .nav__links a:focus-visible::after {
+                    width: 100%
+                }
+
+        /* SECTION: hero */
+        .hero {
+            position: relative;
+            padding: clamp(56px,11vh,120px) 0 clamp(44px,8vh,84px);
+            background-image: radial-gradient(var(--line) 1px,transparent 1px);
+            background-size: 22px 22px;
+            background-position: -1px -1px;
+            overflow: hidden;
+        }
+
+            .hero::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(180deg,#fff 6%,rgba(255,255,255,.55) 50%,#fff 94%);
+                pointer-events: none;
+            }
+
+            .hero > .wrap {
+                position: relative;
+                z-index: 1
+            }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: clamp(18px,3vw,30px);
+        }
+
+            .eyebrow i {
+                display: block;
+                width: 34px;
+                height: 1px;
+                background: var(--line-strong)
+            }
+
+        .hero h1 {
+            margin: 0;
+            font-size: clamp(2.15rem,6.6vw,4.9rem);
+            line-height: 1.16;
+            letter-spacing: -.02em;
+            font-weight: 650;
+            max-width: 16em;
+        }
+
+            .hero h1 .thin {
+                font-weight: 300;
+                color: var(--ink-soft)
+            }
+
+        .hl {
+            position: relative;
+            white-space: nowrap;
+        }
+
+            .hl::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: .06em;
+                height: .16em;
+                background: var(--accent-soft);
+                z-index: -1;
+                transform: scaleX(0);
+                transform-origin: left;
+                animation: swipe .9s .35s var(--ease) forwards;
+            }
+
+        @keyframes swipe {
+            to {
+                transform: scaleX(1)
+            }
+        }
+
+        .hero p.lead {
+            margin: clamp(22px,3.4vw,34px) 0 0;
+            max-width: 36em;
+            font-size: clamp(.98rem,1.35vw,1.12rem);
+            color: var(--ink-soft);
+            line-height: 1.85;
+        }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 10px;
+            margin-top: clamp(26px,4vw,40px);
+        }
+
+        .meta__item {
+            font-size: 12.5px;
+            letter-spacing: .06em;
+            color: var(--muted);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 6px 13px;
+            background: #fff;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+            .meta__item b {
+                font-weight: 600;
+                color: var(--ink);
+                letter-spacing: 0
+            }
+
+        .meta__item--live b::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22b573;
+            margin-right: 6px;
+            vertical-align: 1px;
+            animation: pulse 2.4s infinite;
+        }
+
+        @keyframes pulse {
+            0%,100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .28
+            }
+        }
+
+        /* SECTION: badge */
+        .badge {
+            position: absolute;
+            right: clamp(-28px,1vw,14px);
+            bottom: clamp(10px,4vh,40px);
+            width: clamp(104px,13vw,150px);
+            height: clamp(104px,13vw,150px);
+            z-index: 2;
+            color: var(--muted);
+            animation: spin 26s linear infinite;
+        }
+
+            .badge text {
+                font-size: 10.2px;
+                letter-spacing: .24em;
+                text-transform: uppercase;
+                fill: currentColor
+            }
+
+        .badge__core {
+            position: absolute;
+            inset: 34%;
+            border-radius: 50%;
+            border: 1px solid var(--line-strong);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: var(--ink);
+            background: #fff;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        /* SECTION: section shell */
+        .sec {
+            padding: clamp(48px,8vh,92px) 0
+        }
+
+        .sec__head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: clamp(26px,4vw,44px);
+        }
+
+        .sec__no {
+            font-size: 12px;
+            letter-spacing: .24em;
+            color: var(--muted);
+            text-transform: uppercase
+        }
+
+        .sec__title {
+            margin: 0;
+            font-size: clamp(1.35rem,2.4vw,1.9rem);
+            letter-spacing: -.01em;
+            font-weight: 600
+        }
+
+        /* SECTION: doing list */
+        .list {
+            border-top: 1px solid var(--line)
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 64px minmax(0,1fr) minmax(0,1.15fr);
+            gap: clamp(14px,2.6vw,40px);
+            padding: clamp(20px,3.2vw,30px) 6px;
+            border-bottom: 1px solid var(--line);
+            transition: background .35s var(--ease);
+        }
+
+            .row:hover {
+                background: #fafafa
+            }
+
+        .row__no {
+            font-size: 12px;
+            color: var(--muted);
+            letter-spacing: .14em;
+            padding-top: .45em
+        }
+
+        .row h3 {
+            margin: 0;
+            font-size: clamp(1.02rem,1.7vw,1.22rem);
+            font-weight: 600;
+            letter-spacing: 0
+        }
+
+        .row p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .94rem;
+            line-height: 1.8
+        }
+
+            .row p em {
+                font-style: normal;
+                color: var(--ink-soft)
+            }
+
+        /* SECTION: terms */
+        .terms {
+            background: #fbfbfb;
+            border: 1px solid var(--line);
+            border-radius: calc(var(--radius) + 6px);
+            padding: clamp(24px,4vw,44px);
+        }
+
+        .terms__intro {
+            margin: 0 0 clamp(18px,3vw,26px);
+            font-size: .95rem;
+            color: var(--muted);
+            max-width: 40em;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .term {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            border: 1px solid var(--line-strong);
+            background: #fff;
+            border-radius: 999px;
+            padding: 11px 16px 11px 18px;
+            min-height: 44px;
+            cursor: pointer;
+            font-size: .95rem;
+            letter-spacing: .01em;
+            transition: border-color .25s,transform .25s var(--ease),box-shadow .25s;
+        }
+
+            .term:hover {
+                border-color: var(--ink);
+                transform: translateY(-2px);
+                box-shadow: 0 6px 18px rgba(16,16,16,.06)
+            }
+
+            .term:focus-visible {
+                outline: 2px solid var(--accent);
+                outline-offset: 3px
+            }
+
+        .term__plus {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 1px solid var(--line-strong);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1;
+            transition: transform .35s var(--ease),background .25s,color .25s,border-color .25s;
+        }
+
+        .term:hover .term__plus {
+            transform: rotate(90deg);
+            background: var(--ink);
+            color: #fff;
+            border-color: var(--ink)
+        }
+
+        .terms__hint {
+            margin: clamp(18px,3vw,24px) 0 0;
+            font-size: 12px;
+            color: var(--muted);
+            letter-spacing: .04em
+        }
+
+        /* SECTION: note */
+        .note {
+            display: grid;
+            grid-template-columns: minmax(0,1fr) auto;
+            gap: clamp(20px,4vw,56px);
+            align-items: end;
+        }
+
+            .note p {
+                margin: 0;
+                font-size: clamp(1.02rem,2vw,1.35rem);
+                line-height: 1.85;
+                letter-spacing: -.005em;
+                max-width: 34em
+            }
+
+                .note p span {
+                    color: var(--muted)
+                }
+
+        .note__sign {
+            font-size: 12px;
+            letter-spacing: .2em;
+            color: var(--muted);
+            text-transform: uppercase;
+            white-space: nowrap
+        }
+
+        /* SECTION: footer */
+        .foot {
+            padding: clamp(28px,5vw,44px) 0 clamp(34px,6vw,54px);
+            border-top: 1px solid var(--line);
+            margin-top: clamp(20px,4vw,40px)
+        }
+
+        .foot__in {
+            display: flex;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            font-size: 12px;
+            color: var(--muted);
+            letter-spacing: .05em
+        }
+
+        .toTop {
+            border: 1px solid var(--line);
+            background: #fff;
+            border-radius: 999px;
+            padding: 9px 15px;
+            cursor: pointer;
+            min-height: 40px;
+            font-size: 12px;
+            letter-spacing: .08em;
+            color: var(--ink-soft);
+            transition: border-color .25s,background .25s;
+        }
+
+            .toTop:hover {
+                border-color: var(--ink);
+                background: #fafafa
+            }
+
+        /* SECTION: modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .modal__backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(16,16,16,.32);
+            opacity: 0;
+            transition: opacity .35s var(--ease);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+
+        .modal__panel {
+            position: relative;
+            width: 100%;
+            max-width: 560px;
+            background: #fff;
+            border-radius: 20px 20px 0 0;
+            padding: clamp(24px,5vw,36px);
+            transform: translateY(104%);
+            transition: transform .42s var(--ease);
+            box-shadow: 0 -20px 60px rgba(16,16,16,.14);
+            max-height: 82vh;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+
+        .modal.is-open {
+            visibility: visible;
+            pointer-events: auto
+        }
+
+            .modal.is-open .modal__backdrop {
+                opacity: 1
+            }
+
+            .modal.is-open .modal__panel {
+                transform: translateY(0)
+            }
+
+        .modal__top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 6px
+        }
+
+        .modal__tag {
+            font-size: 11px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--accent)
+        }
+
+        .modal__close {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: #fff;
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+            color: var(--ink-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: -8px -8px 0 0;
+            transition: background .25s,border-color .25s;
+        }
+
+            .modal__close:hover {
+                background: #f4f4f4;
+                border-color: var(--line-strong)
+            }
+
+        .modal__title {
+            margin: 0;
+            font-size: clamp(1.5rem,4.4vw,2rem);
+            letter-spacing: -.01em;
+            font-weight: 650
+        }
+
+        .modal__short {
+            margin: 14px 0 0;
+            font-size: 1.02rem;
+            line-height: 1.8;
+            color: var(--ink)
+        }
+
+        .modal__body {
+            margin: 14px 0 0;
+            font-size: .94rem;
+            line-height: 1.9;
+            color: var(--muted)
+        }
+
+        .modal__divider {
+            height: 1px;
+            background: var(--line);
+            margin: 20px 0
+        }
+
+        /* SECTION: motion & reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity .7s var(--ease),transform .7s var(--ease)
+        }
+
+            .reveal.in {
+                opacity: 1;
+                transform: none
+            }
+
+        /* SECTION: responsive */
+        @media (min-width:720px) {
+            .modal {
+                align-items: center;
+                padding: 24px
+            }
+
+            .modal__panel {
+                border-radius: 22px;
+                transform: translateY(24px) scale(.98);
+                opacity: 0;
+                max-height: 86vh
+            }
+
+            .modal.is-open .modal__panel {
+                transform: none;
+                opacity: 1
+            }
+        }
+
+        @media (max-width:719px) {
+            .row {
+                grid-template-columns: 40px minmax(0,1fr);
+                row-gap: 6px
+            }
+
+                .row p {
+                    grid-column: 2
+                }
+
+            .row__no {
+                padding-top: .3em
+            }
+
+            .note {
+                grid-template-columns: minmax(0,1fr)
+            }
+
+            .note__sign {
+                justify-self: start
+            }
+
+            .badge {
+                display: none
+            }
+
+            .nav__links {
+                font-size: 12px
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            *, *::before, *::after {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .001ms !important
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none
+            }
+
+            .badge {
+                animation: none
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SECTION: nav -->
+    <header class="nav">
+        <div class="nav__in">
+            <div class="mark"><span class="mark__dot"></span>Hello</div>
+            <nav class="nav__links" aria-label="页面导航">
+                <a href="#doing">在做的事</a>
+                <a href="#dictionary">名词词典</a>
+                <a href="#about">一点自述</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SECTION: hero -->
+    <section class="hero">
+        <div class="wrap">
+            <div class="eyebrow"><i></i>Self Introduction · 2026</div>
+            <h1>
+                一个写<span class="hl">前端</span>的<br>
+                <span class="thin">计算机专业</span>大一学生
+            </h1>
+            <p class="lead">
+                在天津读计算机，白天上课、晚上运动。喜欢先把原理弄明白再动手，
+                目前把大部分精力放在基础课与前端实践上，长期想走到 AI 科研里去。
+            </p>
+            <div class="meta">
+                <span class="meta__item">📍 天津</span>
+                <span class="meta__item">大一 · 本科在读</span>
+                <span class="meta__item"><b>计算机方向</b></span>
+            </div>
+        </div>
+        <svg class="badge" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+                <path id="badgePath" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"></path>
+            </defs>
+            <text><textPath href="#badgePath" startOffset="0%">SCROLL · 往下看看 · KEEP LEARNING · </textPath></text>
+            <circle cx="60" cy="60" r="27" fill="none" stroke="#e8e8e8"></circle>
+        </svg>
+    </section>
+
+    <hr class="rule">
+
+    <!-- SECTION: doing -->
+    <section class="sec" id="doing">
+        <div class="wrap">
+            <div class="sec__head reveal">
+                <h2 class="sec__title">正在做的事</h2>
+                <span class="sec__no">01 / Doing</span>
+            </div>
+
+            <div class="list">
+                <article class="row reveal">
+                    <div class="row__no">01</div>
+                    <h3>打地基</h3>
+                    <p>专业课、数学、编程基础。<em>先把底层搞扎实</em>，比急着做项目更重要。</p>
+                </article>
+
+                <article class="row reveal">
+                    <div class="row__no">02</div>
+                    <h3>写页面</h3>
+                    <p>在前端兴趣小组里做排版和交互，也负责过小组招新宣讲的 PPT 与配文。</p>
+                </article>
+
+                <article class="row reveal">
+                    <div class="row__no">03</div>
+                    <h3>看方向</h3>
+                    <p>关注 AI 与科研，把<em>考研</em>当成进入科研的通道，而不是终点。</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: dictionary -->
+    <section class="sec" id="dictionary">
+        <div class="wrap">
+            <div class="sec__head reveal">
+                <h2 class="sec__title">几个词，点一下</h2>
+                <span class="sec__no">02 / Glossary</span>
+            </div>
+
+            <div class="terms reveal">
+                <p class="terms__intro">自我的性格及方向点明</p>
+
+                <div class="chips">
+                    <button class="term" type="button" data-term="intp" aria-haspopup="dialog">
+                        INTP <span class="term__plus" aria-hidden="true">+</span>
+                    </button>
+                    <button class="term" type="button" data-term="kaoyan" aria-haspopup="dialog">
+                        考研 <span class="term__plus" aria-hidden="true">+</span>
+                    </button>
+                    <button class="term" type="button" data-term="frontend" aria-haspopup="dialog">
+                        前端 <span class="term__plus" aria-hidden="true">+</span>
+                    </button>
+                    <button class="term" type="button" data-term="ai" aria-haspopup="dialog">
+                        AI 科研 <span class="term__plus" aria-hidden="true">+</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="rule">
+
+    <!-- SECTION: about -->
+    <section class="sec" id="about">
+        <div class="wrap">
+            <div class="note reveal">
+                <p>
+                    我是计算机专业的大一学生，现在在天津读书，习惯先把事情想明白再动手。性格偏 INTP，
+                    对「为什么」有点执念，写页面时也要弄清每一行样式为什么生效。平时在前端兴趣小组做
+                    排版和交互，同时啃专业基础课，把考研当成走进 AI 科研的入口。每天坚持运动，认真减
+                    重——体力和代码一样，都得日常维护。我不是起步快的人，但愿意慢慢把地基打牢。然后
+                    再决定要不要学它。<span>写页面是这样，选方向也是这样。</span>
+                </p>
+                <div class="note__sign">—— 一点自述</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: footer -->
+    <footer class="foot">
+        <div class="wrap foot__in">
+            <span>© 2026 · 个人主页 · 内容持续更新</span>
+            <button class="toTop" type="button" id="toTop">回到顶部 ↑</button>
+        </div>
+    </footer>
+
+    <!-- SECTION: modal -->
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal__backdrop" data-close></div>
+        <div class="modal__panel" role="document">
+            <div class="modal__top">
+                <span class="modal__tag" id="modalTag">Glossary</span>
+                <button class="modal__close" type="button" data-close aria-label="关闭">✕</button>
+            </div>
+            <h2 class="modal__title" id="modalTitle">名词</h2>
+            <p class="modal__short" id="modalShort"></p>
+            <div class="modal__divider"></div>
+            <p class="modal__body" id="modalBody"></p>
+        </div>
+    </div>
+
+    <script>
+        /* SECTION: terms data */
+        var TERMS = {
+        intp: {
+        tag: "人格类型",
+        title: "INTP",
+        short: "MBTI 十六型里的「逻辑学家」：对原理好奇，喜欢自己把事想通。",
+        body: "MBTI 按认知偏好把人分成 16 类，INTP 偏思考、偏探索。对我来说它更像一个自嘲式标签：做题时总想追根究底，写页面时也要弄清楚每一行样式为什么生效。好处是理解得深，坏处是容易在一个细节上待太久。"
+        },
+        frontend: {
+        tag: "技术方向",
+        title: "前端",
+        short: "用户看得见、点得到的那一层：排版、动效和交互。",
+        body: "前端用 HTML 搭结构、CSS 管样式、JavaScript 管行为。我参加的前端兴趣小组做的就是这些事——从页面布局到小组招新用的宣讲材料。它反馈很直接：改一行代码，页面上立刻能看到变化。"
+        },
+        kaoyan: {
+        tag: "升学路径",
+        title: "考研",
+        short: "本科毕业后参加全国硕士研究生招生考试，继续读研。",
+        body: "对我来说考研不是目的，而是进入科研的通道。想在 AI 方向继续读下去，先把数学和计算机基础补扎实，再谈做什么题。现在做的准备，基本都是围绕这件事。"
+        },
+        ai: {
+        tag: "长期方向",
+        title: "AI 科研",
+        short: "在研究层面理解并改进模型，而不只是调用现成工具。",
+        body: "和「用 AI 做东西」不一样：科研关心的是模型为什么有效、边界在哪里、怎么让它更好。这是我给自己定的长期方向，也是决定考研、决定补数学的原因。"
+        },
+        freshman: {
+        tag: "当前阶段",
+        title: "大一",
+        short: "本科第一年：基础课最多，可塑性也最强的一年。",
+        body: "现在的日常是专业课、数学、小组项目和每天的运动。节奏排得稳一点，比某一段时间猛冲更有用——这是我这一年最实际的一条经验。"
+        }
+        };
+
+        /* SECTION: modal control */
+        var modal = document.getElementById('modal');
+        var modalTag = document.getElementById('modalTag');
+        var modalTitle = document.getElementById('modalTitle');
+        var modalShort = document.getElementById('modalShort');
+        var modalBody = document.getElementById('modalBody');
+        var lastTrigger = null;
+
+        function openTerm(key, trigger) {
+        var item = TERMS[key];
+        if (!item) return;
+        lastTrigger = trigger || null;
+        modalTag.textContent = item.tag;
+        modalTitle.textContent = item.title;
+        modalShort.textContent = item.short;
+        modalBody.textContent = item.body;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        var closeBtn = modal.querySelector('.modal__close');
+        if (closeBtn) closeBtn.focus();
+        }
+
+        function closeModal() {
+        if (!modal.classList.contains('is-open')) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+        }
+
+        document.querySelectorAll('.term').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+        openTerm(btn.dataset.term, btn);
+        });
+        });
+
+        modal.querySelectorAll('[data-close]').forEach(function (el) {
+        el.addEventListener('click', closeModal);
+        });
+
+        document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeModal();
+        });
+
+        /* SECTION: reveal on scroll */
+        var revealEls = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+        }
+        });
+        }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
+        revealEls.forEach(function (el) { io.observe(el); });
+        } else {
+        revealEls.forEach(function (el) { el.classList.add('in'); });
+        }
+
+        /* SECTION: misc */
+        var toTop = document.getElementById('toTop');
+        if (toTop) {
+        toTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        }
+    </script>
+</body>
+</html>
